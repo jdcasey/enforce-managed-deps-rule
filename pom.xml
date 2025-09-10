@@ -198,30 +198,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-site-plugin</artifactId>
-          <version>3.0</version>
-          <configuration>
-            <reportPlugins>
-              <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-project-info-reports-plugin</artifactId>
-                <version>2.2</version>
-                <configuration>
-                  <dependencyDetailsEnabled>true</dependencyDetailsEnabled>
-                  <dependencyLocationsEnabled>true</dependencyLocationsEnabled>
-                </configuration>
-              </plugin>
-              <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>2.8.1</version>
-              </plugin>
-              <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>2.6</version>
-              </plugin>
-            </reportPlugins>
-          </configuration>
+          <version>3.21.0</version>
         </plugin>
       </plugins>
     </pluginManagement>
@@ -231,7 +208,30 @@
       </plugin>
     </plugins>
   </build>
-
+  
+  <reporting>
+    <plugins>
+	  <plugin>
+		<groupId>org.apache.maven.plugins</groupId>
+		<artifactId>maven-project-info-reports-plugin</artifactId>
+		<version>3.9.0</version>
+		<configuration>
+		  <dependencyDetailsEnabled>true</dependencyDetailsEnabled>
+		  <dependencyLocationsEnabled>true</dependencyLocationsEnabled>
+		</configuration>
+	  </plugin>
+	  <plugin>
+		<groupId>org.apache.maven.plugins</groupId>
+		<artifactId>maven-javadoc-plugin</artifactId>
+	  </plugin>
+	  <plugin>
+		<groupId>org.apache.maven.plugins</groupId>
+		<artifactId>maven-checkstyle-plugin</artifactId>
+		<version>2.6</version>
+	  </plugin>
+    </plugins>
+  </reporting>
+	
   <profiles>
     <profile>
       <id>run-its</id>
