@@ -34,15 +34,22 @@
   
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <api.version>1.0</api.version>
-    <maven.version>3.0.3</maven.version>
+    <maven-enforcer-api.version>3.6.1</maven-enforcer-api.version>
+	<maven-enforcer-plugin.version>3.6.1</maven-enforcer-plugin.version>
+
+    <maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
+	<maven-javadoc-plugin.version>3.5.0</maven-javadoc-plugin.version>
+    <maven-source-plugin.version>3.3.0</maven-source-plugin.version>
+    <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
+	
+    <maven.version>3.8.3</maven.version>
   </properties>
   
   <dependencies>
     <dependency>
       <groupId>org.apache.maven.enforcer</groupId>
       <artifactId>enforcer-api</artifactId>
-      <version>${api.version}</version>
+      <version>${maven-enforcer-api.version}</version>
     </dependency>
     <dependency>
       <groupId>org.apache.maven</groupId>
@@ -89,15 +96,15 @@
       <plugins>
         <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.1</version>
+          <version>${maven-compiler-plugin.version}</version>
           <configuration>
-            <source>1.6</source>
-            <target>1.6</target>
+            <source>1.8</source>
+            <target>1.8</target>
           </configuration>
         </plugin>
         <plugin>
           <artifactId>maven-enforcer-plugin</artifactId>
-          <version>1.0</version>
+          <version>${maven-enforcer-plugin.version}</version>
           <executions>
             <execution>
               <id>enforce-maven</id>
@@ -126,7 +133,7 @@
         </plugin>
         <plugin>
           <artifactId>maven-source-plugin</artifactId>
-          <version>2.1.2</version>
+          <version>${maven-source-plugin.version}</version>
           <executions>
             <execution>
               <id>attach-sources</id>
@@ -138,7 +145,7 @@
         </plugin>
         <plugin>
           <artifactId>maven-javadoc-plugin</artifactId>
-          <version>2.8.1</version>
+          <version>${maven-javadoc-plugin.version}</version>
           <executions>
             <execution>
               <id>attach-javadocs</id>
@@ -146,11 +153,17 @@
                 <goal>jar</goal>
               </goals>
               <configuration>
+				<doclint>none</doclint>
                 <detectOfflineLinks>false</detectOfflineLinks>
                 <detectLinks>false</detectLinks>
               </configuration>
             </execution>
           </executions>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${maven-surefire-plugin.version}</version>
         </plugin>
         <plugin>
           <artifactId>maven-gpg-plugin</artifactId>
@@ -224,47 +237,14 @@
       <id>run-its</id>
       
       <properties>
-        <buildSection><![CDATA[
-  <build>
-    <plugins>
-      <plugin>
-        <artifactId>maven-enforcer-plugin</artifactId>
-        <version>1.0</version>
-        <dependencies>
-          <dependency>
-            <groupId>org.commonjava.maven.enforcer</groupId>
-            <artifactId>enforce-managed-deps-rule</artifactId>
-            <version>${project.version}</version>
-          </dependency>
-        </dependencies>
-        <executions>
-          <execution>
-            <id>no-managed-deps</id>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-            <phase>initialize</phase>
-            <configuration>
-              <rules>
-                <requireManagedDeps implementation="org.commonjava.maven.enforcer.rule.EnforceManagedDepsRule">
-                  <checkProfiles>${checkProfiles}</checkProfiles>
-                  <failOnViolation>${failOnViolation}</failOnViolation>
-                </requireManagedDeps>
-              </rules>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
-]]></buildSection>
+		<managed-deps.version>${project.version}</managed-deps.version>
       </properties>
       <build>
         <plugins>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-invoker-plugin</artifactId>
-            <version>1.8</version>
+            <version>3.9.1</version>
             <configuration>
               <projectsDirectory>src/it</projectsDirectory>
               <cloneProjectsTo>${project.build.directory}/it</cloneProjectsTo>
@@ -279,6 +259,7 @@
               </goals>
               <settingsFile>src/it/settings.xml</settingsFile>
               <debug>true</debug>
+			  <streamLogsOnFailures>true</streamLogsOnFailures>
             </configuration>
             <executions>
               <execution>

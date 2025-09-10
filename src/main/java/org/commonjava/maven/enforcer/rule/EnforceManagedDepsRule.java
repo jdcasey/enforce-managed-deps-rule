@@ -41,17 +41,17 @@ public class EnforceManagedDepsRule
 
             log.debug("Checking model...");
 
-            check( model, failed );
+            check( model, failed, log );
 
             if ( checkProfiles )
             {
                 log.debug("Checking profiles...");
-                final List<Profile> profiles = project.getModel().getProfiles();
+                final List<Profile> profiles = project.getOriginalModel().getProfiles();
                 if ( profiles != null && !profiles.isEmpty() )
                 {
                     for ( final Profile profile : profiles )
                     {
-                        check( profile, failed );
+                        check( profile, failed, log );
                     }
                 }
             }
@@ -97,13 +97,14 @@ public class EnforceManagedDepsRule
         return sb.toString();
     }
 
-    private void check( final ModelBase src, final Set<Dependency> failed )
+    private void check( final ModelBase src, final Set<Dependency> failed, final Log log )
     {
         final List<Dependency> dependencies = src.getDependencies();
         if ( dependencies != null && !dependencies.isEmpty() )
         {
             for ( final Dependency dependency : dependencies )
             {
+            	log.debug("Check dependency: " + dependency.getArtifactId() + ", version: " + dependency.getVersion());
                 if ( ! checkRegex( dependency) && dependency.getVersion() != null )
                 {
                     failed.add( dependency );
